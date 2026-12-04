@@ -18,8 +18,8 @@ development tools (pytest and ruff).
 ## Run
 
 ```sh
-uv run hello                # Hello, World!
-uv run hello --name Ada     # Hello, Ada!
+uv run hello                # Hi, World!
+uv run hello --name Ada     # Hi, Ada!
 ```
 
 From Python:
@@ -27,8 +27,8 @@ From Python:
 ```python
 from hello import greet
 
-greet()  # "Hello, World!"
-greet("Ada")  # "Hello, Ada!"
+greet()  # "Hi, World!"
+greet("Ada")  # "Hi, Ada!"
 ```
 
 ## Test
