@@ -5,4 +5,4 @@ __all__ = ["greet"]
 
 def greet(name: str = "World") -> str:
     """Return a greeting for ``name``."""
-    return f"Hello, {name}!"
+    return f"Hi, {name}!"
