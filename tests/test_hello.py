@@ -5,18 +5,18 @@ from hello.cli import main
 
 
 def test_greet_default() -> None:
-    assert greet() == "Hello, World!"
+    assert greet() == "Hi, World!"
 
 
 def test_greet_name() -> None:
-    assert greet("Ada") == "Hello, Ada!"
+    assert greet("Ada") == "Hi, Ada!"
 
 
 def test_cli_default(capsys: pytest.CaptureFixture[str]) -> None:
     main([])
-    assert capsys.readouterr().out == "Hello, World!\n"
+    assert capsys.readouterr().out == "Hi, World!\n"
 
 
 def test_cli_name(capsys: pytest.CaptureFixture[str]) -> None:
     main(["--name", "Ada"])
-    assert capsys.readouterr().out == "Hello, Ada!\n"
+    assert capsys.readouterr().out == "Hi, Ada!\n"
