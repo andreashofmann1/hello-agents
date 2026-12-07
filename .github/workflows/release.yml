@@ -4,6 +4,9 @@ on:
   push:
     branches: [main]
 
+# Nothing by default; each job lists the permissions it needs.
+permissions: {}
+
 jobs:
   # Opens and updates the release PR, and creates the GitHub release when that PR is merged.
   # Settings are in release-please-config.json; the last released version is in
@@ -11,15 +14,15 @@ jobs:
   release-please:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    permissions:
-      contents: write
-      issues: write
-      pull-requests: write
+    # The action calls GitHub only with RELEASE_PLEASE_TOKEN, never with the job's own
+    # token, so the job token gets nothing. The PAT needs contents, issues and
+    # pull requests (read and write) on this repository.
+    permissions: {}
     outputs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: googleapis/release-please-action@v5
+      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
         id: release
         with:
           token: ${{ secrets.RELEASE_PLEASE_TOKEN }}
@@ -31,11 +34,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write
+      contents: write # upload assets to the release
     steps:
+      # The token can write, and `uv build` runs a build backend from PyPI;
+      # gh gets the token from GH_TOKEN, so git doesn't need it on disk.
       - uses: actions/checkout@v7
         with:
           ref: ${{ needs.release-please.outputs.tag_name }}
+          persist-credentials: false
 
       # setup-uv publishes no major-version tag (no @v10), only exact releases;
       # its README recommends pinning the commit SHA.
