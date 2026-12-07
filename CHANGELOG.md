@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/andreashofmann1/hello-agents/compare/v0.2.0...v0.3.0) (2026-12-07)
+
+
+### Features
+
+* add --lang option with 20 languages ([#11](https://github.com/andreashofmann1/hello-agents/issues/11)) ([2c1df17](https://github.com/andreashofmann1/hello-agents/commit/2c1df1720341a6b01a79db99758b4c88826a221d))
+
 ## [0.2.0](https://github.com/andreashofmann1/hello-agents/compare/v0.1.0...v0.2.0) (2026-12-07)
 
 
