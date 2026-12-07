@@ -5,14 +5,16 @@ on:
   push:
     branches: [main]
 
-permissions:
-  contents: read
+# Nothing by default; each job lists the permissions it needs.
+permissions: {}
 
 jobs:
   checks:
     name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 10
+    permissions:
+      contents: read # check out the code
     strategy:
       fail-fast: false
       matrix:
@@ -20,6 +22,8 @@ jobs:
         python-version: ["3.12", "3.13"]
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false # no later step uses git auth, so don't leave the token on disk
 
       # setup-uv publishes no major-version tag (no @v10), only exact releases;
       # its README recommends pinning the commit SHA.
@@ -46,6 +50,7 @@ jobs:
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions: {} # only reads the results of `needs`
     steps:
       - name: Fail unless every job succeeded
         env:
