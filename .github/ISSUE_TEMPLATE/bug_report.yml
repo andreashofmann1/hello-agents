@@ -1,0 +1,40 @@
+name: Bug report
+description: Something doesn't work as it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: >-
+        What happens, and what did you expect instead? Include the command or code you ran,
+        the output or error, and your Python version and operating system.
+      placeholder: |
+        Running `uv run hello --name Ada` printed `...`, but I expected `...`.
+        Python 3.13 on Windows 11.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: What must be true for this bug to count as fixed?
+      placeholder: |
+        - [ ] `uv run hello --name Ada` prints `...`
+        - [ ] A test covers this case
+    validations:
+      required: true
+
+  - type: textarea
+    id: how-to-test
+    attributes:
+      label: How to test it
+      description: >-
+        Steps or commands that show the bug now and will show the fix once it's done,
+        with the expected output.
+      placeholder: |
+        1. Run `uv run hello --name Ada`
+        2. Check that it prints `...`
+    validations:
+      required: true

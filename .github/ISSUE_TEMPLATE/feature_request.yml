@@ -1,0 +1,37 @@
+name: Feature request
+description: Suggest a new feature or a change in behaviour.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: >-
+        What problem would this solve, or what can't you do today? Describe the need
+        rather than a particular solution.
+      placeholder: I want to greet several people at once, but `hello` accepts only one `--name`.
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: What must be true for this to count as done? List each behaviour someone can check.
+      placeholder: |
+        - [ ] `uv run hello --name Ada --name Grace` prints one greeting per name
+        - [ ] `uv run hello` without `--name` still prints `Hi, World!`
+    validations:
+      required: true
+
+  - type: textarea
+    id: how-to-test
+    attributes:
+      label: How to test it
+      description: How can someone check each acceptance criterion? Give commands with their expected output, or the tests to add.
+      placeholder: |
+        Run `uv run hello --name Ada --name Grace` and check that it prints:
+        Hi, Ada!
+        Hi, Grace!
+    validations:
+      required: true
