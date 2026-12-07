@@ -3,7 +3,7 @@
 import argparse
 from collections.abc import Sequence
 
-from hello import greet
+from hello import DEFAULT_LANG, GREETINGS, greet, shout
 
 
 def main(argv: Sequence[str] | None = None) -> None:
@@ -14,8 +14,14 @@ def main(argv: Sequence[str] | None = None) -> None:
         action="store_true",
         help="shout the greeting in capitals (HELLO, WORLD!)",
     )
+    parser.add_argument(
+        "--lang",
+        default=DEFAULT_LANG,
+        choices=sorted(GREETINGS),
+        help=f"language of the greeting (default: {DEFAULT_LANG})",
+    )
     args = parser.parse_args(argv)
     if args.shout:
-        print(f"HELLO, {args.name.upper()}!")
+        print(shout(args.name, args.lang))
     else:
-        print(greet(args.name))
+        print(greet(args.name, args.lang))
