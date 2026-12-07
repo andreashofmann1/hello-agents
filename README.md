@@ -20,6 +20,7 @@ development tools (pytest and ruff).
 ```sh
 uv run hello                # Hi, World!
 uv run hello --name Ada     # Hi, Ada!
+uv run hello --shout        # HELLO, WORLD!
 ```
 
 From Python:
